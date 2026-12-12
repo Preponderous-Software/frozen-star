@@ -116,8 +116,8 @@ reuses a downloaded Electron zip):
 tools/build-release.sh 0.1.0 "$(git rev-parse HEAD)" dist
 ```
 
-A pull request that changes the workflow, the build script, `desktop/`, `package.json` or
-`docs/playtests/` runs the workflow as a dry run and keeps the zips as workflow artifacts. Running
+A pull request that changes the workflow, the build script, `docs/README-download.txt`, `desktop/`,
+`package.json` or `docs/playtests/` runs the workflow as a dry run and keeps the zips as workflow artifacts. Running
 it by hand with no tag does the same:
 
 ```bash

@@ -113,7 +113,7 @@ A main menu with Continue, New game, Chapters (replay any act once finished), Tr
 
 - **Exact Schwarzschild geometry.** Fall times, the station's view, redshift, rescue deadlines, tides and hovering come from closed-form solutions. See [docs/PHYSICS.md](docs/PHYSICS.md).
 - **A real light-ray tracer.** The 3D views trace a ray per pixel through Painlevé–Gullstrand coordinates. Their slices are flat, so the camera works inside the horizon too. Colours shift by the true Doppler and gravitational frequency ratio.
-- **Tested.** `test/physics.test.js` checks the formulas against each other and the tracer against textbook results: weak-field bending of 4M/b, and the shadow edge at an impact parameter of 3√3 M. `test/light.test.js` checks the light paths in Bend the Light.
+- **Tested.** `test/physics.test.js` checks the formulas against each other and the tracer against textbook results: weak-field bending of 4M/b, and the shadow edge at an impact parameter of 3√3 M. `test/light.test.js` checks the light paths in Bend the Light, and `test/photon-orbit.test.js` checks the pulse that circles the photon sphere: one lap in 2π·3√3 M, and an offset that grows about 268 times per lap.
 
 ## Gallery
 
