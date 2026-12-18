@@ -11,8 +11,9 @@
 #   - Publishing a release by hand (gh release create <tag> ...) builds that tag and uploads to it.
 #   - workflow_dispatch with a tag builds that tag and uploads to its release (created if missing);
 #     without a tag it is a dry run that keeps the zips as workflow artifacts.
-#   - A pull request that changes this workflow, the build script or docs/playtests/ runs the
-#     same build as a dry run, so a packaging change is checked before it merges.
+#   - A pull request that changes this workflow, the build script, docs/README-download.txt,
+#     docs/playtests/, desktop/ or package.json runs the same build as a dry run, so a packaging
+#     change is checked before it merges.
 #
 # Tags are bare version numbers (0.1.0, no "v"). See docs/RELEASING.md.
 name: Release
