@@ -4,6 +4,8 @@ Versions are bare tags (`0.1.0`). Each release's playtest evidence is in `docs/p
 
 ## Unreleased
 
+- The page announces each finished part of the story (`arcade:reached` events) so the arcade can count how far players get. Play and saves are unchanged.
+
 Leftovers from the final 0.3.0 playtest (run-2):
 
 - The recall beam's Fire button sits first on the comms panel and stays exactly where it is when the panel scrolls, and it changes the moment it is clicked.

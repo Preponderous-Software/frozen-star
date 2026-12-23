@@ -13,6 +13,7 @@ import {
 } from './apps.js';
 import { CHAPTER_LIST } from './chapters-list.js';
 import { haloAct, HALO } from './act-halo.js';
+import { reached } from './reached.js';
 
 // 'halo' (the photon-sphere postscript) comes after the story's end: older saves never hold it.
 const ORDER = ['start', 'bridge', 'probe-done', 'rescue-done', 'helm-done', 'epilogue', 'halo'];
@@ -260,6 +261,7 @@ async function toBridge(g) {
   await g.until(() => g.inRoom('bridge'));
   g.waypoint = null; g.hud.hint(null); g.flags.seenBridge = true; delete g.hud.where.WREN;
   g.save('bridge');
+  reached('reached-bridge');
 }
 
 // ---------- act 2: the beacon ----------
@@ -319,6 +321,7 @@ async function beaconAct(g) {
   g.objective(null);
   g.hud.hint('Optional: the spacetime map is on the port wall.');
   g.save('probe-done');
+  reached('beacon-done');
   await g.wait(10);
   g.hud.hint(null);
 }
@@ -381,6 +384,7 @@ async function rescueAct(g) {
   }
   g.flags.inesHome = true;
   g.save('rescue-done');
+  reached('rescue-done');
 }
 
 function alarmFn(g) {
@@ -524,6 +528,7 @@ async function helmAct(g) {
   g.flags.stats.lost = lost;
   await g.say('WREN', `Back at station. The rest of the universe aged ${Math.round(lost)} seconds more than we did down there.`);
   g.save('helm-done');
+  reached('descent-done');
 }
 
 // ---------- act 5: Orpheus ----------
@@ -613,6 +618,7 @@ async function orpheusAct(g) {
   g.say('YOU', '(Only Orpheus. And me, in a dream.)', { style: { fontStyle: 'italic' } });
   g.ticks.delete(tick); g.ticks.delete(sound); g.audio.carrier('orpheus', null); g.audio.static(0); g.removeOrpheusMarker?.(); g.waypoint = null;
   g.save('epilogue');
+  reached('survey-finished');
   await g.wait(5);
 }
 
