@@ -10,6 +10,7 @@ import { BlackHoleView, lookBasis, hoverVelocity } from '../render/raytracer.js'
 import { helmApp } from './apps.js';
 import { HOLE, SEC_PER_M, R_STATION, shipPosition } from './world.js';
 import { shadowDeg } from './story.js';
+import { reached } from './reached.js';
 
 const M_METRES = HOLE.mass * METERS_PER_M_SUN; // one M of length at Erebus: about 177,000 km
 const LOCK = 0.01 / M_METRES; // the field holds the photon sphere to within a centimetre
@@ -213,6 +214,7 @@ export async function haloAct(g, { logbook } = {}) {
   g.objective(null);
   stats.halo.done = true;
   g.flags.haloDone = true;
+  reached('photon-sphere-done');
   await g.say('WREN', 'Back at station. I have added the laser test to the expedition log.');
   g.save('epilogue');
   await logbook?.();
